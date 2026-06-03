@@ -1,0 +1,92 @@
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+/* ── Page ──────────────────────────────────────────────── */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3a7bd5 0%, #1a2a6c 100%);
+}
+
+/* ── Card ──────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 42px 38px;
+  width: 370px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.22);
+}
+
+h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-align: center;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.87rem;
+  color: #777;
+  margin-bottom: 26px;
+}
+
+/* ── Inputs ────────────────────────────────────────────── */
+select, input[type="text"], input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  background: #fafafa;
+  color: #111;
+  outline: none;
+  transition: border-color .2s;
+}
+select:focus, input:focus { border-color: #3a7bd5; background: #fff; }
+
+/* ── Button ────────────────────────────────────────────── */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  background: #3a7bd5;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.btn:hover  { background: #2563c0; }
+.btn:active { transform: scale(.98); }
+
+/* ── Footer link ───────────────────────────────────────── */
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.87rem;
+  color: #666;
+}
+.footer a { color: #3a7bd5; font-weight: 600; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ── Feedback msg ──────────────────────────────────────── */
+.msg {
+  display: none;
+  text-align: center;
+  font-size: 0.84rem;
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-bottom: 14px;
+}
+.msg.error   { background: #fee2e2; color: #b91c1c; }
+.msg.success { background: #d1fae5; color: #065f46; }

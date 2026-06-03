@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="student.css"/>
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <nav class="sidebar">
+    <div class="sidebar-title">Student Panel</div>
+    <div class="nav-item" data-sec="view-books"   onclick="showSection('view-books')">View Books</div>
+    <div class="nav-item" data-sec="issued-books" onclick="showSection('issued-books')">Issued Books</div>
+    <div class="nav-item" data-sec="return-book"  onclick="showSection('return-book')">Return Book</div>
+    <div class="nav-item" data-sec="view-fines"   onclick="showSection('view-fines')">View Fines</div>
+    <div class="nav-item nav-logout" onclick="logout()">Logout</div>
+  </nav>
+
+  <!-- ── Main ── -->
+  <main class="main">
+    <h1>Student Dashboard</h1>
+
+    <!-- Stats bar -->
+    <div class="stats-row">
+      <div class="stat-card"><p class="stat-label">Issued Books</p><p class="stat-val" id="st-issued">0</p></div>
+      <div class="stat-card"><p class="stat-label">Due in 3 Days</p><p class="stat-val" id="st-due">0</p></div>
+      <div class="stat-card"><p class="stat-label">Total Fine</p><p class="stat-val" id="st-fine">₹ 0</p></div>
+    </div>
+
+    <input class="search-bar" id="searchInput" placeholder="Search Books…" oninput="filterBooks()"/>
+
+    <!-- VIEW BOOKS -->
+    <section id="sec-view-books" class="section">
+      <h2 class="sec-title">Available Books</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th></tr></thead>
+        <tbody id="booksTbody"></tbody>
+      </table>
+      <p class="empty-msg" id="noBooksMsg">No books available</p>
+    </section>
+
+    <!-- ISSUED BOOKS -->
+    <section id="sec-issued-books" class="section hidden">
+      <h2 class="sec-title">Issued Books</h2>
+      <p class="empty-msg" id="issuedEmpty">No books issued</p>
+      <table id="issuedTable" class="hidden">
+        <thead><tr><th>Book ID</th><th>Title</th><th>Issue Date</th><th>Due Date</th><th>Fine (₹)</th></tr></thead>
+        <tbody id="issuedTbody"></tbody>
+      </table>
+
+      <!-- Calendar -->
+      <div class="calendar">
+        <div class="cal-header">
+          <button class="cal-btn" onclick="shiftMonth(-1)">&#9664;</button>
+          <span id="calLabel"></span>
+          <button class="cal-btn" onclick="shiftMonth(1)">&#9654;</button>
+        </div>
+        <div class="cal-grid">
+          <span class="cal-dow">Sun</span><span class="cal-dow">Mon</span>
+          <span class="cal-dow">Tue</span><span class="cal-dow">Wed</span>
+          <span class="cal-dow">Thu</span><span class="cal-dow">Fri</span>
+          <span class="cal-dow">Sat</span>
+          <div id="calCells" style="display:contents"></div>
+        </div>
+        <p class="cal-hint">Blue dates indicate issued book dates.</p>
+      </div>
+    </section>
+
+    <!-- RETURN BOOK -->
+    <section id="sec-return-book" class="section hidden">
+      <h2 class="sec-title">Return Book</h2>
+      <div class="form-card">
+        <p class="feedback hidden" id="retMsg"></p>
+        <input id="retBook" placeholder="Book title"/>
+        <button class="btn" onclick="returnBook()">Return Book</button>
+      </div>
+    </section>
+
+    <!-- VIEW FINES -->
+    <section id="sec-view-fines" class="section hidden">
+      <h2 class="sec-title">Fines</h2>
+      <p id="fineInfo" class="fine-text">Total Fine: ₹ 0</p>
+    </section>
+
+  </main>
+
+  <script src="student.js"></script>
+</body>
+</html>

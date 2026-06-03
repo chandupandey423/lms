@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Login</title>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+  <div class="card">
+    <h2>Library Management System</h2>
+    <p class="subtitle">Welcome back! Login to continue.</p>
+    <p class="msg" id="msg"></p>
+    <select id="role">
+      <option value="">Select Role</option>
+      <option value="admin">Admin</option>
+      <option value="student">Student</option>
+    </select>
+    <input type="text"     id="username" placeholder="Username"/>
+    <input type="password" id="password" placeholder="Password"/>
+    <button class="btn" id="loginBtn">Login</button>
+    <p class="footer">New user? <a href="signup.html">Create an account</a></p>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

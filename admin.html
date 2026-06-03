@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <nav class="sidebar">
+    <div class="sidebar-title">Library Admin</div>
+    <div class="nav-item active" data-sec="dashboard"        onclick="showSection('dashboard')">Dashboard</div>
+    <div class="nav-item"        data-sec="add-book"         onclick="showSection('add-book')">Add Book</div>
+    <div class="nav-item"        data-sec="view-books"       onclick="showSection('view-books')">View Books</div>
+    <div class="nav-item"        data-sec="issue-book"       onclick="showSection('issue-book')">Issue Book</div>
+    <div class="nav-item"        data-sec="return-book"      onclick="showSection('return-book')">Return Book</div>
+    <div class="nav-item"        data-sec="manage-students"  onclick="showSection('manage-students')">Manage Students</div>
+    <div class="nav-item"        data-sec="view-reports"     onclick="showSection('view-reports')">View Reports</div>
+    <div class="nav-item nav-logout" onclick="logout()">Logout</div>
+  </nav>
+
+  <!-- ── Main ── -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="section">
+      <h1>Admin Dashboard</h1>
+      <p class="subtitle">Overview of books, issues, and students at a glance.</p>
+      <div class="stats-grid">
+        <div class="stat-card"><p class="stat-label">Total Books</p>     <p class="stat-val" id="d-total">0</p></div>
+        <div class="stat-card"><p class="stat-label">Issued Books</p>    <p class="stat-val" id="d-issued">0</p></div>
+        <div class="stat-card"><p class="stat-label">Total Students</p>  <p class="stat-val" id="d-students">0</p></div>
+        <div class="stat-card"><p class="stat-label">Available on Shelf</p><p class="stat-val" id="d-avail">0</p></div>
+        <div class="stat-card"><p class="stat-label">Active Issues</p>   <p class="stat-val" id="d-active">0</p></div>
+        <div class="stat-card"><p class="stat-label">Unique Borrowers</p><p class="stat-val" id="d-borrowers">0</p></div>
+      </div>
+    </section>
+
+    <!-- ADD BOOK -->
+    <section id="sec-add-book" class="section hidden">
+      <h1>Add Book</h1>
+      <p class="subtitle">Register a new title. Each book needs a unique <strong>Book ID</strong> (auto-assigned or custom).</p>
+      <div class="two-col">
+        <div class="form-card">
+          <h3 class="card-title">Catalog entry</h3>
+          <p class="card-sub">Leave Book ID empty to auto-assign. Enter a number only if you need a specific ID.</p>
+          <p class="feedback hidden" id="addBookMsg"></p>
+          <label class="field-label">BOOK ID <span class="opt-tag">OPTIONAL</span></label>
+          <input id="bookId"     placeholder="Leave empty for next auto ID"/>
+          <p class="field-hint">Next available: <strong id="nextIdHint">1</strong></p>
+          <label class="field-label top-gap">BOOK TITLE</label>
+          <input id="bookTitle"  placeholder="e.g. Data Structures in C"/>
+          <label class="field-label top-gap">AUTHOR</label>
+          <input id="bookAuthor" placeholder="e.g. Seymour Lipschutz"/>
+          <button class="btn" onclick="addBook()">Add to catalog</button>
+        </div>
+        <div class="side-panel">
+          <div class="id-badge">
+            <p class="id-badge-label">NEXT AUTO ID</p>
+            <p class="id-badge-num" id="nextIdBadge">1</p>
+          </div>
+          <div class="tips-card">
+            <h4>Quick tips</h4>
+            <ul>
+              <li>IDs must be <strong>unique</strong> across all books.</li>
+              <li>Students use the ID to identify a copy.</li>
+              <li>Use <strong>View Books</strong> to search or delete.</li>
+            </ul>
+          </div>
+          <div class="catalog-count">
+            <p class="cc-num" id="catalogCount">0</p>
+            <p class="cc-lbl">BOOKS IN CATALOG</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW BOOKS -->
+    <section id="sec-view-books" class="section hidden">
+      <h1>View Books</h1>
+      <p class="subtitle">Search and manage the catalog.</p>
+      <input class="search-bar" placeholder="Search by ID, title, or author…" oninput="filterAdminBooks(this.value)"/>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="adminBooksTbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ISSUE BOOK -->
+    <section id="sec-issue-book" class="section hidden">
+      <h1>Issue Book</h1>
+      <p class="subtitle">Enter student name, <strong>college registration number</strong>, and book title.</p>
+      <div class="form-card issue-form">
+        <p class="feedback hidden" id="issueMsg"></p>
+        <input id="issueStudent" placeholder="Student username / name"    oninput="suggestStudents(this.value)" autocomplete="off"/>
+        <div class="suggest-box hidden" id="studentSugg"></div>
+        <input id="issueReg"     placeholder="College registration number"/>
+        <input id="issueBook"    placeholder="Book title"                 oninput="suggestBooks(this.value)" autocomplete="off"/>
+        <div class="suggest-box hidden" id="bookSugg"></div>
+        <button class="btn" onclick="issueBook()">Issue Book</button>
+      </div>
+    </section>
+
+    <!-- RETURN BOOK -->
+    <section id="sec-return-book" class="section hidden">
+      <h1>Return Book</h1>
+      <p class="subtitle">Search active issues by student or book; results update as you type.</p>
+      <div class="form-card issue-form">
+        <p class="feedback hidden" id="returnMsg"></p>
+        <input id="retStudent" placeholder="Student name"  oninput="searchActive()"/>
+        <input id="retBook"    placeholder="Book title"    oninput="searchActive()"/>
+        <div class="active-issue-box" id="activeIssueBox">No matching active issue</div>
+        <button class="btn" onclick="returnBook()">Return Book</button>
+      </div>
+    </section>
+
+    <!-- MANAGE STUDENTS -->
+    <section id="sec-manage-students" class="section hidden">
+      <h1>Manage Students</h1>
+      <p class="subtitle">Student names appear as suggestions when issuing books.</p>
+      <div class="two-col">
+        <div class="roster-wrap">
+          <div class="roster-count-badge">
+            <p class="rc-num" id="rosterCount">0</p>
+            <p class="rc-lbl">ON ROSTER</p>
+          </div>
+          <div class="roster-card">
+            <div class="roster-header">
+              <span class="roster-ttl">Student roster</span>
+              <span class="roster-hint-sm">Hover a card to remove</span>
+            </div>
+            <input class="roster-search" id="rosterSearch" placeholder="Search by name or registration number…" oninput="filterRoster(this.value)"/>
+            <div id="rosterList"></div>
+          </div>
+        </div>
+        <div class="form-card add-stu-card">
+          <h3 class="card-title">Add new student</h3>
+          <p class="card-sub">Both fields required. Registration numbers must be unique.</p>
+          <p class="feedback hidden" id="addStuMsg"></p>
+          <label class="field-label">FULL NAME</label>
+          <input id="stuName" placeholder="e.g. Priya Sharma"/>
+          <label class="field-label top-gap">COLLEGE REGISTRATION NUMBER</label>
+          <input id="stuReg"  placeholder="e.g. 23CS1001"/>
+          <button class="btn" onclick="addStudent()">Add to roster</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW REPORTS -->
+    <section id="sec-view-reports" class="section hidden">
+      <h1>Library Reports</h1>
+      <p class="subtitle">Summary statistics for reporting.</p>
+      <div class="reports-grid">
+        <div class="report-card"><p class="r-num" id="rep-total">0</p><p class="r-lbl">Total Books</p></div>
+        <div class="report-card"><p class="r-num" id="rep-issued">0</p><p class="r-lbl">Issued Books</p></div>
+        <div class="report-card"><p class="r-num" id="rep-avail">0</p><p class="r-lbl">Available (not issued)</p></div>
+        <div class="report-card"><p class="r-num" id="rep-students">0</p><p class="r-lbl">Students (managed list)</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

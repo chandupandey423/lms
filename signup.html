@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Sign Up</title>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <p class="subtitle">Sign up to access the library system.</p>
+    <p class="msg" id="msg"></p>
+    <select id="role">
+      <option value="">Select Role</option>
+      <option value="admin">Admin</option>
+      <option value="student">Student</option>
+    </select>
+    <input type="text"     id="username" placeholder="Username"/>
+    <input type="password" id="password" placeholder="Password"/>
+    <input type="password" id="confirm"  placeholder="Confirm Password"/>
+    <button class="btn" id="signupBtn">Sign Up</button>
+    <p class="footer">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+  <script src="signup.js"></script>
+</body>
+</html>
